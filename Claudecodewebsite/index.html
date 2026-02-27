@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>btwn — Trade Better, Together</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #08112B;
+      --blue:   #1B4FCC;
+      --blue2:  #2B6BE8;
+      --light:  #E2ECFF;
+      --mist:   #EDF1FB;
+      --silver: #F5F7FF;
+      --grey:   #6B7A9F;
+      --border: #D0DCFA;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--navy);
+      background: var(--mist);
+      min-height: 100vh;
+    }
+
+    /* ── HERO BG ─────────────────────────────────────────── */
+    .hero-bg {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 55% at 12% 18%, rgba(120,160,255,.45) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 65% at 88% 85%, rgba(80,120,230,.38) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 45% at 50% -5%,  rgba(210,225,255,.7) 0%, transparent 55%),
+        linear-gradient(155deg, #E4EEFF 0%, #D5E3FF 45%, #C2D4FA 100%);
+    }
+
+    /* decorative orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 340px; height: 340px;
+      top: -100px; left: -60px;
+      background: radial-gradient(circle at 38% 32%, #7AAAFF, #2050CC 52%, #081840);
+      box-shadow: inset -6px -6px 18px rgba(0,0,0,.28), inset 6px 6px 16px rgba(255,255,255,.13), 0 12px 60px rgba(27,79,204,.25);
+      opacity: .18;
+    }
+    .orb-2 {
+      width: 220px; height: 220px;
+      bottom: -60px; right: 80px;
+      background: radial-gradient(circle at 38% 32%, #7AAAFF, #2050CC 52%, #081840);
+      box-shadow: inset -4px -4px 12px rgba(0,0,0,.28), inset 4px 4px 10px rgba(255,255,255,.13), 0 8px 40px rgba(27,79,204,.22);
+      opacity: .15;
+    }
+    .orb-3 {
+      width: 160px; height: 160px;
+      top: 30px; right: 200px;
+      background: radial-gradient(circle at 38% 32%, #9ABCFF, #2B6BE8 52%, #0D2260);
+      box-shadow: inset -3px -3px 8px rgba(0,0,0,.22), inset 3px 3px 8px rgba(255,255,255,.12), 0 6px 28px rgba(43,107,232,.2);
+      opacity: .12;
+    }
+
+    /* ── LOGO WORDMARK ───────────────────────────────────── */
+    .logo-wordmark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      line-height: 1;
+    }
+    .logo-orb {
+      display: inline-block;
+      width: 0.55em; height: 0.55em;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #7AAAFF, #1B4FCC 55%, #08143A);
+      box-shadow:
+        inset -2px -2px 5px rgba(0,0,0,.3),
+        inset 2px 2px 4px rgba(255,255,255,.15),
+        0 3px 12px rgba(27,79,204,.45);
+      margin: 0 0.02em;
+      position: relative;
+      top: 0.02em;
+    }
+
+    /* ── SEARCH BAR ──────────────────────────────────────── */
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 16px 56px 16px 22px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(8px);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--navy);
+      outline: none;
+      box-shadow: 0 2px 16px rgba(27,79,204,.08), 0 1px 4px rgba(0,0,0,.04);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .search-input::placeholder { color: #9BA8C4; }
+    .search-input:focus {
+      border-color: var(--blue2);
+      box-shadow: 0 0 0 3px rgba(43,107,232,.12), 0 2px 16px rgba(27,79,204,.1);
+    }
+    .search-btn {
+      position: absolute;
+      right: 8px; top: 50%;
+      transform: translateY(-50%);
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(145deg, #2B6BE8, #1B4FCC);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(27,79,204,.35);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .search-btn:hover { transform: translateY(-50%) scale(1.06); box-shadow: 0 4px 14px rgba(27,79,204,.45); }
+    .search-btn:active { transform: translateY(-50%) scale(.97); }
+
+    /* ── CATEGORY PILLS ──────────────────────────────────── */
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 18px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(6px);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--navy);
+      cursor: pointer;
+      transition: border-color .18s, background .18s, box-shadow .18s, transform .12s;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(0,0,0,.04);
+      user-select: none;
+    }
+    .pill:hover {
+      border-color: var(--blue2);
+      background: rgba(255,255,255,.95);
+      box-shadow: 0 2px 12px rgba(43,107,232,.12);
+      transform: translateY(-1px);
+    }
+    .pill.active {
+      border-color: var(--blue);
+      background: linear-gradient(135deg, rgba(43,107,232,.1), rgba(27,79,204,.06));
+      color: var(--blue);
+      box-shadow: 0 2px 12px rgba(27,79,204,.14);
+    }
+    .pill-icon { font-size: 15px; line-height: 1; }
+
+    /* ── NAV BUTTONS ─────────────────────────────────────── */
+    .btn-ghost {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background .15s, color .15s;
+    }
+    .btn-ghost:hover { background: rgba(27,79,204,.07); color: var(--blue); }
+
+    .btn-primary {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(145deg, #2B6BE8, #1B4FCC);
+      border: none;
+      cursor: pointer;
+      padding: 9px 20px;
+      border-radius: 50px;
+      box-shadow: 0 2px 10px rgba(27,79,204,.32);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(27,79,204,.42); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-outline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue);
+      background: transparent;
+      border: 1.5px solid var(--blue);
+      cursor: pointer;
+      padding: 8px 20px;
+      border-radius: 50px;
+      transition: background .15s, color .15s, transform .12s;
+    }
+    .btn-outline:hover { background: var(--blue); color: #fff; transform: translateY(-1px); }
+
+    /* ── RESULTS PAGE ────────────────────────────────────── */
+    #results-view { display: none; }
+
+    .result-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: border-color .18s, box-shadow .18s, transform .15s;
+      cursor: pointer;
+      box-shadow: 0 1px 6px rgba(0,0,0,.04);
+    }
+    .result-card:hover {
+      border-color: #ADC3F5;
+      box-shadow: 0 4px 20px rgba(27,79,204,.1);
+      transform: translateY(-2px);
+    }
+
+    .avatar {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #D4E4FF, #B8CFFF);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      border: 1px solid rgba(43,107,232,.15);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 500;
+      background: rgba(27,79,204,.07);
+      color: var(--blue);
+      border: 1px solid rgba(27,79,204,.15);
+    }
+
+    .stars { color: #F4B942; font-size: 13px; letter-spacing: -1px; }
+
+    .action-btn {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--grey);
+      transition: border-color .15s, color .15s, background .15s;
+      flex-shrink: 0;
+    }
+    .action-btn:hover { border-color: var(--blue2); color: var(--blue2); background: rgba(43,107,232,.05); }
+
+    /* ── FILTER BAR ──────────────────────────────────────── */
+    .filter-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--grey);
+      cursor: pointer;
+      transition: border-color .15s, color .15s;
+      white-space: nowrap;
+    }
+    .filter-chip:hover { border-color: var(--blue2); color: var(--blue); }
+    .filter-chip.on {
+      border-color: var(--blue);
+      background: linear-gradient(135deg, rgba(43,107,232,.08), rgba(27,79,204,.04));
+      color: var(--blue);
+    }
+
+    /* ── SECTION DIVIDER ─────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── FADE-IN ANIMATION ───────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp .45s cubic-bezier(.22,.68,0,1.2) both; }
+    .delay-1 { animation-delay: .06s; }
+    .delay-2 { animation-delay: .12s; }
+    .delay-3 { animation-delay: .18s; }
+    .delay-4 { animation-delay: .24s; }
+    .delay-5 { animation-delay: .30s; }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD3EC; border-radius: 3px; }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     SHARED NAVBAR
+══════════════════════════════════════════════════════ -->
+<nav style="background: rgba(237,241,251,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50;">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between;">
+
+    <!-- Logo -->
+    <button onclick="showHome()" style="background:none;border:none;cursor:pointer;padding:0;">
+      <span class="logo-wordmark" style="font-size: 22px;">bt<span class="logo-orb"></span>wn</span>
+    </button>
+
+    <!-- Nav right -->
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button class="btn-ghost">Post a Listing</button>
+      <button class="btn-primary">Sign In</button>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════════════
+     HOME VIEW
+══════════════════════════════════════════════════════ -->
+<div id="home-view">
+
+  <!-- Hero -->
+  <section class="hero-bg" style="padding: 72px 24px 80px;">
+    <div class="orb-1 orb"></div>
+    <div class="orb-2 orb"></div>
+    <div class="orb-3 orb"></div>
+
+    <div style="position: relative; z-index: 1; max-width: 700px; margin: 0 auto; text-align: center;">
+
+      <!-- Big wordmark -->
+      <div class="fade-up" style="margin-bottom: 18px;">
+        <span class="logo-wordmark" style="font-size: clamp(64px, 10vw, 100px);">
+          bt<span class="logo-orb" style="width:.52em;height:.52em;"></span>wn
+        </span>
+      </div>
+
+      <!-- Tagline -->
+      <p class="fade-up delay-1" style="font-family:'DM Sans',sans-serif; font-size:17px; font-weight:400; color:#4A5A80; margin-bottom: 36px; letter-spacing: 0.01em;">
+        UCLA's marketplace for student services &amp; pop-up events
+      </p>
+
+      <!-- Search -->
+      <div class="fade-up delay-2" style="display: flex; justify-content: center; margin-bottom: 36px;">
+        <div class="search-wrap">
+          <input class="search-input" type="text" placeholder="Search for a service or event…" />
+          <button class="search-btn" onclick="showResults('Hair Services')">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category pills -->
+      <div class="fade-up delay-3" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 28px;">
+        <button class="pill" onclick="showResults('Hair Services')"><span class="pill-icon">✂️</span> Hair Services</button>
+        <button class="pill" onclick="showResults('Nails')"><span class="pill-icon">💅</span> Nails</button>
+        <button class="pill" onclick="showResults('Food & Boba')"><span class="pill-icon">🧋</span> Food & Boba</button>
+        <button class="pill" onclick="showResults('Tutoring')"><span class="pill-icon">📚</span> Tutoring</button>
+        <button class="pill" onclick="showResults('Photography')"><span class="pill-icon">📸</span> Photography</button>
+        <button class="pill" onclick="showResults('Clothing')"><span class="pill-icon">👗</span> Clothing</button>
+        <button class="pill" onclick="showResults('Graphic Design')"><span class="pill-icon">🎨</span> Graphic Design</button>
+        <button class="pill" onclick="showResults('Events')"><span class="pill-icon">🎉</span> Pop-up Events</button>
+        <button class="pill" onclick="showResults('Fitness')"><span class="pill-icon">💪</span> Fitness</button>
+        <button class="pill" onclick="showResults('Tech')"><span class="pill-icon">💻</span> Tech Help</button>
+        <button class="pill" onclick="showResults('Music')"><span class="pill-icon">🎵</span> Music</button>
+        <button class="pill" onclick="showResults('Jewelry')"><span class="pill-icon">💎</span> Jewelry</button>
+      </div>
+
+      <!-- Browse all -->
+      <div class="fade-up delay-4">
+        <button class="btn-outline" onclick="showResults('All Listings')">Browse All Listings →</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section style="background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 18px 24px;">
+    <div style="max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap;">
+      <div style="display:flex;align-items:center;gap:8px;color:var(--grey);font-size:13px;font-weight:500;">
+        <span style="color:var(--blue);font-size:17px;">🎓</span> UCLA students only
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--grey);font-size:13px;font-weight:500;">
+        <span style="color:var(--blue);font-size:17px;">⭐</span> Verified reviews
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--grey);font-size:13px;font-weight:500;">
+        <span style="color:var(--blue);font-size:17px;">🛡️</span> Safe &amp; campus-trusted
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--grey);font-size:13px;font-weight:500;">
+        <span style="color:var(--blue);font-size:17px;">📍</span> On &amp; off campus
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="padding: 40px 24px; background: var(--mist);">
+    <div style="max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+      <span class="logo-wordmark" style="font-size:18px;">bt<span class="logo-orb" style="width:.52em;height:.52em;"></span>wn</span>
+      <p style="font-size:12.5px;color:var(--grey);">Trade Better, Together · UCLA 2025</p>
+      <div style="display:flex;gap:20px;">
+        <a href="#" style="font-size:13px;color:var(--grey);text-decoration:none;font-weight:500;transition:color .15s;" onmouseover="this.style.color='#1B4FCC'" onmouseout="this.style.color='#6B7A9F'">About</a>
+        <a href="#" style="font-size:13px;color:var(--grey);text-decoration:none;font-weight:500;transition:color .15s;" onmouseover="this.style.color='#1B4FCC'" onmouseout="this.style.color='#6B7A9F'">Contact</a>
+        <a href="#" style="font-size:13px;color:var(--grey);text-decoration:none;font-weight:500;transition:color .15s;" onmouseover="this.style.color='#1B4FCC'" onmouseout="this.style.color='#6B7A9F'">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /home-view -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     RESULTS VIEW
+══════════════════════════════════════════════════════ -->
+<div id="results-view">
+
+  <!-- Results hero strip -->
+  <div style="background: linear-gradient(135deg, #E2ECFF 0%, #D5E3FF 100%); border-bottom: 1px solid var(--border); padding: 28px 24px 24px;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+
+      <!-- Breadcrumb -->
+      <p style="font-size:12.5px;color:var(--grey);margin-bottom:14px;">
+        <span onclick="showHome()" style="cursor:pointer;font-weight:500;color:var(--blue);">Home</span>
+        <span style="margin:0 6px;opacity:.5;">›</span>
+        <span id="breadcrumb-cat" style="color:var(--navy);font-weight:500;">Hair Services</span>
+      </p>
+
+      <!-- Search again -->
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div class="search-wrap" style="max-width:420px;">
+          <input class="search-input" type="text" id="results-search" placeholder="Search listings…" style="padding:12px 48px 12px 18px;font-size:14px;" />
+          <button class="search-btn" style="width:32px;height:32px;right:7px;">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+        <span id="result-count" style="font-size:13.5px;color:var(--grey);font-weight:500;">8 listings found</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main results layout -->
+  <div style="max-width:1100px;margin:0 auto;padding:28px 24px;display:flex;gap:28px;align-items:flex-start;">
+
+    <!-- Sidebar filters -->
+    <aside style="width:210px;flex-shrink:0;position:sticky;top:80px;">
+      <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 1px 6px rgba(0,0,0,.04);">
+        <p style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;">Filters</p>
+
+        <p style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em;">Type</p>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;color:var(--navy);font-weight:500;">
+            <input type="checkbox" checked style="accent-color:var(--blue);width:14px;height:14px;" /> Service
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;color:var(--navy);font-weight:500;">
+            <input type="checkbox" style="accent-color:var(--blue);width:14px;height:14px;" /> Pop-up Event
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;color:var(--navy);font-weight:500;">
+            <input type="checkbox" style="accent-color:var(--blue);width:14px;height:14px;" /> Product
+          </label>
+        </div>
+
+        <hr class="divider" style="margin-bottom:16px;" />
+
+        <p style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em;">Location</p>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;color:var(--navy);font-weight:500;">
+            <input type="checkbox" checked style="accent-color:var(--blue);width:14px;height:14px;" /> On Campus
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;color:var(--navy);font-weight:500;">
+            <input type="checkbox" checked style="accent-color:var(--blue);width:14px;height:14px;" /> Westwood
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;color:var(--navy);font-weight:500;">
+            <input type="checkbox" style="accent-color:var(--blue);width:14px;height:14px;" /> Remote / DM
+          </label>
+        </div>
+
+        <hr class="divider" style="margin-bottom:16px;" />
+
+        <p style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em;">Rating</p>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;color:var(--navy);font-weight:500;">
+            <input type="radio" name="rating" checked style="accent-color:var(--blue);width:14px;height:14px;" /> Any
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;color:var(--navy);font-weight:500;">
+            <input type="radio" name="rating" style="accent-color:var(--blue);width:14px;height:14px;" /> ⭐ 4+ stars
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;color:var(--navy);font-weight:500;">
+            <input type="radio" name="rating" style="accent-color:var(--blue);width:14px;height:14px;" /> ⭐ 4.5+ stars
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Cards list -->
+    <main style="flex:1;min-width:0;">
+
+      <!-- Sort / active filters row -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="filter-chip on">✂️ Hair Services ✕</button>
+          <button class="filter-chip">Braids</button>
+          <button class="filter-chip">Locs</button>
+          <button class="filter-chip">Natural Hair</button>
+          <button class="filter-chip">+ Add filter</button>
+        </div>
+        <select style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--navy);border:1.5px solid var(--border);border-radius:8px;padding:6px 12px;background:#fff;outline:none;cursor:pointer;">
+          <option>Sort: Most reviewed</option>
+          <option>Sort: Highest rated</option>
+          <option>Sort: Newest</option>
+        </select>
+      </div>
+
+      <!-- Cards -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+
+        <!-- Card 1 -->
+        <div class="result-card fade-up">
+          <div class="avatar">✂️</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px;">
+              <div>
+                <h3 style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:2px;">Jasmine's Hair Studio</h3>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="stars">★★★★★</span>
+                  <span style="font-size:12.5px;color:var(--grey);font-weight:500;">4.9 <span style="opacity:.6;">(34 reviews)</span></span>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-shrink:0;">
+                <button class="action-btn" title="Bookmark">
+                  <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+                </button>
+                <button class="action-btn" title="Share">
+                  <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
+              </div>
+            </div>
+            <p style="font-size:13.5px;color:#4A5A80;line-height:1.55;margin-bottom:10px;">Specializing in natural hair, braids, and locs. Offering affordable styles on and around campus. DM to book your appointment — flexible scheduling for student life!</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="tag">Braids</span>
+              <span class="tag">Natural Hair</span>
+              <span class="tag">Locs</span>
+              <span class="tag">On Campus</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="result-card fade-up delay-1">
+          <div class="avatar" style="background:linear-gradient(135deg,#FFE4F0,#FFB8D8);">💇</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px;">
+              <div>
+                <h3 style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:2px;">Cuts by Kevin</h3>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="stars">★★★★★</span>
+                  <span style="font-size:12.5px;color:var(--grey);font-weight:500;">4.8 <span style="opacity:.6;">(21 reviews)</span></span>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-shrink:0;">
+                <button class="action-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></button>
+                <button class="action-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              </div>
+            </div>
+            <p style="font-size:13.5px;color:#4A5A80;line-height:1.55;margin-bottom:10px;">Clean fades, lineups, and tapers. Second-year engineering student offering quality cuts at student-friendly prices. Dorm or your place — I come to you.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="tag">Fades</span>
+              <span class="tag">Lineups</span>
+              <span class="tag">Mobile</span>
+              <span class="tag">Westwood</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="result-card fade-up delay-2">
+          <div class="avatar" style="background:linear-gradient(135deg,#FFF5D4,#FFE59A);">🌸</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px;">
+              <div>
+                <h3 style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:2px;">Aisha Beauty Collective</h3>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="stars">★★★★☆</span>
+                  <span style="font-size:12.5px;color:var(--grey);font-weight:500;">4.6 <span style="opacity:.6;">(18 reviews)</span></span>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-shrink:0;">
+                <button class="action-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></button>
+                <button class="action-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              </div>
+            </div>
+            <p style="font-size:13.5px;color:#4A5A80;line-height:1.55;margin-bottom:10px;">Wash & go's, twist-outs, protective styles. I also do hair for events and formals! Check my Instagram for a portfolio. Pop-up sessions every other weekend in the dorms.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="tag">Twist-outs</span>
+              <span class="tag">Protective Styles</span>
+              <span class="tag">Events</span>
+              <span class="tag">Pop-up</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="result-card fade-up delay-3">
+          <div class="avatar" style="background:linear-gradient(135deg,#E0F4FF,#B8E6FF);">💈</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px;">
+              <div>
+                <h3 style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:2px;">Bruin Braids & More</h3>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="stars">★★★★★</span>
+                  <span style="font-size:12.5px;color:var(--grey);font-weight:500;">5.0 <span style="opacity:.6;">(9 reviews)</span></span>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-shrink:0;">
+                <button class="action-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></button>
+                <button class="action-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              </div>
+            </div>
+            <p style="font-size:13.5px;color:#4A5A80;line-height:1.55;margin-bottom:10px;">Box braids, knotless, butterfly locs, and more. New to btwn but 3 years of experience. Student pricing with quality results. First-time clients get 10% off!</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="tag">Box Braids</span>
+              <span class="tag">Knotless</span>
+              <span class="tag">Butterfly Locs</span>
+              <span class="tag">On Campus</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="result-card fade-up delay-4">
+          <div class="avatar" style="background:linear-gradient(135deg,#E8E0FF,#C8B8FF);">🌟</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px;">
+              <div>
+                <h3 style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:2px;">Glam by Simone</h3>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="stars">★★★★☆</span>
+                  <span style="font-size:12.5px;color:var(--grey);font-weight:500;">4.5 <span style="opacity:.6;">(27 reviews)</span></span>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-shrink:0;">
+                <button class="action-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></button>
+                <button class="action-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+              </div>
+            </div>
+            <p style="font-size:13.5px;color:#4A5A80;line-height:1.55;margin-bottom:10px;">Full hair color services: highlights, balayage, ombre, and vivid colors. Psych major with a passion for hair art. Portfolio available on request — always using quality products.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="tag">Color</span>
+              <span class="tag">Highlights</span>
+              <span class="tag">Balayage</span>
+              <span class="tag">Westwood</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /cards -->
+
+      <!-- Pagination -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);">
+        <button style="width:36px;height:36px;border:1.5px solid var(--border);background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--grey);font-size:14px;transition:border-color .15s;">‹</button>
+        <button style="width:36px;height:36px;border:1.5px solid var(--blue);background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:13px;font-weight:600;">1</button>
+        <button style="width:36px;height:36px;border:1.5px solid var(--border);background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--navy);font-size:13px;font-weight:500;">2</button>
+        <button style="width:36px;height:36px;border:1.5px solid var(--border);background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--grey);font-size:14px;transition:border-color .15s;">›</button>
+      </div>
+
+    </main>
+  </div><!-- /results layout -->
+
+  <!-- Footer -->
+  <footer style="padding:32px 24px;background:#fff;border-top:1px solid var(--border);margin-top:24px;">
+    <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <span class="logo-wordmark" style="font-size:18px;">bt<span class="logo-orb" style="width:.52em;height:.52em;"></span>wn</span>
+      <p style="font-size:12.5px;color:var(--grey);">Trade Better, Together · UCLA 2025</p>
+      <div style="display:flex;gap:20px;">
+        <a href="#" style="font-size:13px;color:var(--grey);text-decoration:none;font-weight:500;">About</a>
+        <a href="#" style="font-size:13px;color:var(--grey);text-decoration:none;font-weight:500;">Contact</a>
+        <a href="#" style="font-size:13px;color:var(--grey);text-decoration:none;font-weight:500;">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /results-view -->
+
+
+<script>
+  function showHome() {
+    document.getElementById('home-view').style.display = 'block';
+    document.getElementById('results-view').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showResults(category) {
+    document.getElementById('home-view').style.display = 'none';
+    document.getElementById('results-view').style.display = 'block';
+    document.getElementById('breadcrumb-cat').textContent = category;
+    document.getElementById('results-search').value = category;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+</script>
+
+</body>
+</html>
